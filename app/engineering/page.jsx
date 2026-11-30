@@ -10,6 +10,7 @@ import NarratedLesson from '../watch/NarratedLesson';
 import { embedLink } from '../watch/video-data';
 import './engineering.css';
 import DecemberRoadmap from './DecemberRoadmap';
+import { courseVideos } from './course-videos';
 
 const storageKey = 'success-academy-engineering-v1';
 const empty = { results: {}, notes: {}, applications: [], evidence: {}, reviews: {} };
@@ -260,7 +261,14 @@ export default function Engineering() {
     </article>)}</div>}
     {view === 'Career' && <Career progress={progress} update={setProgress}/>}
     {view === 'Resources' && <article className="engCard">
-      <h2>Reference library and cheat sheets</h2>
+      <h2>Course videos and practice</h2>
+      <ol className="engStack">{courseVideos.map(([day, author, title, video, exercise, reference]) => <li key={video}>
+        <a href={`https://www.youtube.com/watch?v=${video}`} target="_blank" rel="noreferrer">{title}</a>
+        <p>{author} · Day {day}. {exercise}</p>
+        {reference && <p><a href={reference[1]} target="_blank" rel="noreferrer">{reference[0]}</a></p>}
+        <button type="button" onClick={() => choose(day)}>Open Day {day}</button>
+      </li>)}</ol>
+      <h3>Reference library and cheat sheets</h3>
       <ul className="engReferences">{references.map(([title,url]) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{title}</a></li>)}</ul>
       <h3>Integration checklist</h3><p>Validate input, authenticate the caller, set deadlines, classify errors, retry only transient failures, and make write operations idempotent.</p>
       <h3>Agent release checklist</h3><p>Bound tools and budgets, define human approval and fallback, evaluate against a holdout set, trace actions, and rehearse rollback.</p>
@@ -288,7 +296,9 @@ function Lesson({ lesson, progress, record, choose, setProgress }) {
   const [answer, setAnswer] = useState('');
   const { day, title, date, scenario, concept, lab, bug, question, correct, walkthrough, steps } = lesson;
   const result = progress.results[day] || {};
-  const source = media[day];
+  const dailyVideos = courseVideos.filter(([lessonDay]) => lessonDay === day);
+  const primaryVideo = dailyVideos[0];
+  const source = media[day] || (primaryVideo && [primaryVideo[3], 0, primaryVideo[2]]);
   return <article className="engCard engLesson">
     <header className="engLessonHeader"><p className="engKicker">Day {day} · {date}</p><h2>{title}</h2><p>{scenario}</p></header>
     <nav className="engTabs" aria-label="Lesson steps">{['Lesson','Tutorial','Lab','Quiz','Notes','Tutor'].map(tab => <button key={tab} aria-pressed={panel === tab} onClick={() => setPanel(tab)}>{tab}</button>)}</nav>
@@ -304,6 +314,12 @@ function Lesson({ lesson, progress, record, choose, setProgress }) {
         {video ? <iframe className="engVideo" src={embedLink(source[0],source[1])} title={source[2]} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/> : <button onClick={() => setVideo(true)}>Play tutorial</button>}
         <p><a href={'https://www.youtube.com/watch?v='+source[0]+'&t='+source[1]} target="_blank" rel="noreferrer">Open original video</a></p>
       </section>}
+      {dailyVideos.map(([, author, title, videoId, exercise, reference]) => <section key={videoId}>
+        <h3>{title} · {author}</h3>
+        <p>{exercise}</p>
+        {videoId !== source?.[0] && <p><a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noreferrer">Watch on YouTube</a></p>}
+        {reference && <p><a href={reference[1]} target="_blank" rel="noreferrer">{reference[0]}</a></p>}
+      </section>)}
       <h3>Narrated tutorial</h3>
       <NarratedLesson course="engineering" day={day} title={title} detail={{goal:concept, sim:walkthrough, tasks:steps}} />
       <h3>Follow along</h3><ol className="engSteps">{steps.map(step => <li key={step}>{step}</li>)}</ol>

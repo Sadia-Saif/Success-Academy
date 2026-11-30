@@ -1,0 +1,15 @@
+export const courseVideos = [
+  [1, "Bro Code", "Python Full Course", "ix9cRaBkVe0", "Read a CSV of sample leads, normalize emails, flag invalid rows and save a clean file.", null],
+  [4, "Sanjeev Thiyagarajan / freeCodeCamp.org", "Python API Development", "0sOvCWFmrtA", "Create a POST endpoint for sample events. Test invalid bodies and duplicate event IDs.", null],
+  [6, "Nate Herk", "Build & Sell n8n AI Agents", "Ey18PDiaAYI", "Build a workflow and show how it handles an API timeout.", null],
+  [10, "Kevin Stratvert", "Make.com Automation Tutorial", "JSA2oezQWOU", "Rebuild the same lead intake flow in Make and compare error handling.", ["Make Academy", "https://academy.make.com/"]],
+  [11, "HighLevel", "Workflows with Custom Objects", "WegLUpjMB5c", "Move a synthetic contact through a pipeline and record each status change.", null],
+  [12, "freeCodeCamp.org", "Learn PostgreSQL: Full Beginner Course", "qw--VYLpxG4", "In a test database, store event IDs with a unique constraint and query daily success and failure counts.", ["Supabase database guide", "https://supabase.com/docs/guides/database"]],
+  [13, "OpenAI Developers", "Build Hour: Responses API", "hNr5EebepYs", "Return a validated ticket classification and log failures without recording private message content.", null],
+  [15, "Cole Medin", "Building AI Agents with Pydantic AI", "PY7xIxybYNc", "Give an agent a read-only lookup with a strict schema, a timeout and a bounded call count.", null],
+  [21, "James Briggs", "Retrieval-Augmented Generation with Llama 2", "ypzmPwLH_Q4", "Index five public documents. Test citation accuracy and whether the system abstains when evidence is missing.", null],
+  [23, "LangChain Academy", "Introduction to LangGraph", "29XE10U6ooc", "Build a graph with two routes and pause a draft action for manual approval.", ["Full LangGraph course", "https://academy.langchain.com/courses/intro-to-langgraph"]],
+  [24, "Hugging Face", "Model Context Protocol Course", "p4q6LI-2yZ8", "Describe the trust boundary of a read-only knowledge lookup and test malformed inputs.", ["Full Hugging Face MCP course", "https://huggingface.co/learn/mcp-course/unit0/introduction"]],
+  [26, "LangChain", "LangSmith Overview", "Y8fW5LLvw10", "Trace five test interactions and compare two prompt versions.", null],
+  [29, "Nick Saraev", "Build & Sell AI Automations and Agents", "2GZ2SNXWK-c", "Turn one workflow into a short demo and write client acceptance criteria.", null],
+];
