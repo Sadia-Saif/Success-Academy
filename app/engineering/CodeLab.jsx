@@ -21,7 +21,7 @@ onmessage = async ({ data }) => {
 };`;
 
 export default function CodeLab({ lab, onPass }) {
-  const [language, prompt, starter, expected] = lab;
+  const [language, prompt, starter, expected, tests] = lab;
   const [code, setCode] = useState(starter);
   const [output, setOutput] = useState('');
   const [running, setRunning] = useState(false);
@@ -66,7 +66,7 @@ export default function CodeLab({ lab, onPass }) {
       URL.revokeObjectURL(url);
       worker.onmessage = event => { parent.postMessage({...event.data, token:${serialize(token)}}, '*'); worker.terminate(); };
       worker.onerror = () => parent.postMessage({output:'The browser could not start the code runner.', error:true, token:${serialize(token)}}, '*');
-      worker.postMessage(${serialize({code, language})});
+      worker.postMessage(${serialize({code: tests ? code + '\n\n' + tests : code, language})});
       </script>`;
     timeout.current = setTimeout(() => finish('Execution timed out.'), 25000);
   }
@@ -78,7 +78,8 @@ export default function CodeLab({ lab, onPass }) {
     <textarea className="engCode" aria-label={language + ' code editor'} value={code} onChange={e => setCode(e.target.value)} spellCheck={false} />
     <button onClick={run} disabled={running}>{running ? 'Running…' : 'Run code'}</button>{' '}
     <button onClick={() => { setCode(starter); setOutput(''); }} disabled={running}>Reset code</button>
-    <p>Expected output <code>{expected}</code></p>
+    <p>Expected output</p><pre>{expected}</pre>
+    {tests && <details><summary>View test fixtures</summary><pre>{tests}</pre></details>}
     <pre aria-live="polite">{output}</pre>
   </section>;
 }

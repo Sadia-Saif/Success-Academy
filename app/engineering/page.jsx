@@ -209,7 +209,7 @@ export default function Engineering() {
     </header>
     <div className="engHero">
       <div><p>AI AUTOMATION & INTEGRATION</p><h1>AI Engineering Career Academy</h1>
-      <p>Start with the December 2026 accelerator. Prepare your January 1 job launch, then progress through agentic AI, production engineering and solutions architecture.</p></div>
+      <p>Start with the December 2026 accelerator. Prepare your January 1 job launch, then progress through agentic AI, production engineering and solutions architecture through May 29, 2027.</p></div>
       <div className="engHeroProgress"><strong>{completed} / {days.length}</strong><span>lessons completed</span><progress value={completed} max={days.length}/></div>
     </div>
     {storageError && <p role="status">This browser reported a storage error. Progress may be unavailable after reload.</p>}
@@ -246,7 +246,7 @@ export default function Engineering() {
       {missed.length ? missed.map(day => <button key={day.day} onClick={() => choose(day.day)}>Day {day.day} · {day.title}</button>) : <p>Missed questions appear here after grading.</p>}
     </article>}
     {view === 'Portfolio' && <div className="engProjects">{projects.map(([title,day,brief]) => <article className="engCard" key={title}>
-      <small>DAY {day} MILESTONE</small><h2>{title}</h2><p>{brief}</p>
+      <small>DAY {day} · {day === 20 ? "OPTIONAL DECEMBER BUILD" : day <= 30 ? "DECEMBER CAPSTONE" : "MILESTONE"}</small><h2>{title}</h2><p>{brief}</p>
       <p>Submit a runnable or recorded demo, setup notes, a failure test and an explanation of one design decision.</p>
       <label>Evidence link or notes<textarea value={progress.evidence[day] || ''} onChange={e => { const value = e.target.value; setProgress(previous => ({...previous,evidence:{...previous.evidence,[day]:value}})); }}/></label>
       <button onClick={() => choose(day)}>Open milestone <ArrowRight size={15}/></button>
@@ -278,7 +278,7 @@ function Lesson({ lesson, progress, record, choose, setProgress }) {
     <nav className="engTabs" aria-label="Lesson steps">{['Lesson','Tutorial','Lab','Quiz','Notes','Tutor'].map(tab => <button key={tab} aria-pressed={panel === tab} onClick={() => setPanel(tab)}>{tab}</button>)}</nav>
     {panel === 'Lesson' && <>
       <h3>Core concept</h3><p>{concept}</p>
-      <h3>{date ? 'Four-hour study plan' : 'Study plan'}</h3>
+      <h3>{day <= 30 ? 'Four-hour study plan' : 'Suggested study plan'}</h3>
       <ol><li>45 min · Study the concept and explain it from memory.</li><li>45 min · Work through an example using the tutorial or reference material.</li><li>105 min · Complete the lab, including at least one failure case.</li><li>45 min · Take the quiz, log the evidence, and explain a trade-off aloud.</li></ol>
       <details><summary>Flashcard · Reveal the debugging clue</summary><p>{bug}</p></details>
     </>}

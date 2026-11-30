@@ -36,7 +36,7 @@ Monitoring and CI/CD|A workflow update breaks silently overnight.|Use CI to test
 Portfolio: lead-to-CRM automation|An agency needs evidence that form leads are routed reliably.|Show the event contract, deduplication and human review path. Include a test that proves repeated delivery leaves a single opportunity.|Record a three-minute walkthrough of duplicate handling, bad input and success.|A demo covering only successful cases hides reliability gaps.
 Portfolio: document assistant|A logistics team wants grounded answers from its internal process guides.|Separate ingestion from serving, preserve source references and use a labeled evaluation set. Show a clear uncertain-answer path.|Publish a redacted demo with five queries, source citations and at least one abstention.|A generic answer without a source cannot demonstrate grounding.
 Technical interviews and Upwork|A buyer wants evidence you can repair a failing integration.|Break the work into diagnosis, implementation and verification. Separate assumptions from known facts and write clear acceptance criteria.|Record a five-minute diagnosis and write a proposal with evidence, two discovery questions and a testing milestone.|Promising a fixed delivery before seeing provider constraints creates avoidable scope risk.
-Job launch and final assessment|A hiring manager needs evidence of production thinking from a junior candidate.|Link claims to artifacts: tests, architecture decisions and failure handling. Describe limitations confidently and tie improvements to concrete risks.|Publish two portfolio writeups, tailor a resume, update LinkedIn and log three applications for January 1.|Claiming production scale or tool expertise without evidence weakens the portfolio.`;
+Job launch and final assessment|A hiring manager needs evidence of production thinking from a junior candidate.|Link claims to artifacts: tests, architecture decisions and failure handling. Describe limitations confidently and tie improvements to concrete risks.|Publish three portfolio writeups for CRM intake, the qualification API and the document assistant, tailor a resume, update LinkedIn and log three applications for January 1.|Claiming production scale or tool expertise without evidence weakens the portfolio.`;
 
 const advanced = `LangGraph contracts|Ticket triage graph misroutes requests with missing intent.|Typed state with an explicit unknown intent|Conditional edges with a deterministic fallback|A stale state key left by a previous node|Missing, known and malformed intents|Version the state shape before adding a new node
 Checkpointing and approval|Refund recommendations require a supervisor decision.|A thread ID and resumable control point|An approval pause and authorized resume|An attempted replay of an already committed approval|Duplicate resume and restart between pause and approval|Describe retention and redaction for checkpoint data
@@ -78,12 +78,11 @@ const stages = [
 ];
 
 export const days = [
-  ...december.split('\n').map((row, index) => { const [title, scenario, concept, lab, bug] = row.split('|'); return {
+  ...december.split('\n').map(row => { const [title, scenario, concept, lab, bug] = row.split('|'); return {
     title, scenario, concept, lab, bug,
     question: 'Which explanation best addresses the failure in this lesson?',
     correct: concept,
     distractor: bug,
-    date: `December ${index + 1}, 2026`,
   }; }),
   ...advanced.split('\n').flatMap(row => { const [topic, scenario, ...work] = row.split('|'); return stages.map(([stage, action, question, correct, distractor], index) => ({
     title: `${topic} · ${stage}`,
@@ -95,7 +94,13 @@ export const days = [
     correct,
     distractor,
   })); }),
-].map((lesson, index) => ({ ...lesson, day: index + 1 }));
+].map((lesson, index) => ({
+  ...lesson,
+  day: index + 1,
+  date: new Date(Date.UTC(2026, 11, index + 1)).toLocaleDateString('en-US', {
+    timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric',
+  }),
+}));
 
 export const projects = [
   ['Lead-to-CRM intake', 11, 'Route a synthetic prospect to a CRM pipeline and prove duplicate protection and opt-out handling.'],
