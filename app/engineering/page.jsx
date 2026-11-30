@@ -9,6 +9,7 @@ import CodeLab from './CodeLab';
 import NarratedLesson from '../watch/NarratedLesson';
 import { embedLink } from '../watch/video-data';
 import './engineering.css';
+import DecemberRoadmap from './DecemberRoadmap';
 
 const storageKey = 'success-academy-engineering-v1';
 const empty = { results: {}, notes: {}, applications: [], evidence: {}, reviews: {} };
@@ -216,7 +217,8 @@ export default function Engineering() {
       <div className="engHeroProgress"><strong>{completed} / {days.length}</strong><span>lessons completed</span><progress value={completed} max={days.length}/></div>
     </div>
     {storageError && <p role="status">This browser reported a storage error. Progress may be unavailable after reload.</p>}
-    <nav className="engTabs engNav" aria-label="Engineering academy tools">{['Study','Assessments','Portfolio','Career','Resources'].map(tab => <button key={tab} aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>)}</nav>
+    <nav className="engTabs engNav" aria-label="Engineering academy tools">{['Study','December Roadmap','Assessments','Portfolio','Career','Resources'].map(tab => <button key={tab} aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>)}</nav>
+    {view === 'December Roadmap' && <DecemberRoadmap/>}
     {view === 'Study' && <div className="engClassroom">
       <button className="engCurriculumToggle" aria-expanded={showCurriculum} aria-controls="eng-syllabus" onClick={() => setShowCurriculum(!showCurriculum)}><BookOpen size={17}/> {showCurriculum ? 'Hide curriculum' : 'Browse curriculum'} · Day {selected}</button>
       <aside id="eng-syllabus" className={'engCard engSyllabus' + (showCurriculum ? ' engSyllabusOpen' : '')} aria-label="Curriculum">
