@@ -1,3 +1,5 @@
+import { acceleratorTutorials } from './tutorials.js';
+
 export const phases = [
   ['December Career Accelerator', 1, 30],
   ['Agentic AI Engineering', 31, 60],
@@ -78,8 +80,10 @@ const stages = [
 ];
 
 export const days = [
-  ...december.split('\n').map(row => { const [title, scenario, concept, lab, bug] = row.split('|'); return {
+  ...december.split('\n').map((row, index) => { const [title, scenario, concept, lab, bug] = row.split('|'); return {
     title, scenario, concept, lab, bug,
+    walkthrough: acceleratorTutorials[index][0],
+    steps: acceleratorTutorials[index].slice(1),
     question: 'Which explanation best addresses the failure in this lesson?',
     correct: concept,
     distractor: bug,
@@ -89,6 +93,12 @@ export const days = [
     scenario,
     concept: `${action} ${work[index].replace(/^[A-Z]/, letter => letter.toLowerCase())}.`,
     lab: work[index],
+    walkthrough: `Work through this ${topic.toLowerCase()} case with a small, synthetic dataset. Your starting design is ${work[0].replace(/^[A-Z]/, letter => letter.toLowerCase())}. Verify it by exercising this failure: ${work[2].replace(/^[A-Z]/, letter => letter.toLowerCase())}. Keep input, expected output, actual output and your design decision together so a reviewer can reproduce the result.`,
+    steps: [
+      `Define the boundary and fixture for today’s deliverable: ${work[index]}.`,
+      `Build or document the smallest version, then run the failure case: ${work[2]}.`,
+      `Validate and save the outcome using this exercise: ${work[3]}.`,
+    ],
     bug: work[2],
     question,
     correct,

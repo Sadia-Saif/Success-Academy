@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Code2, GraduationCap } from 'lucide-react';
 import { days, phases, projects } from './curriculum';
 import { labs } from './labs';
+import { capstones } from './capstones';
 import CodeLab from './CodeLab';
 import NarratedLesson from '../watch/NarratedLesson';
 import { embedLink } from '../watch/video-data';
@@ -161,6 +162,7 @@ export default function Engineering() {
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
   const [week, setWeek] = useState(1);
+  const [showCurriculum, setShowCurriculum] = useState(false);
   const lesson = days[selected - 1];
   const completed = days.filter(day => progress.results[day.day]?.complete).length;
   const missed = days.filter(day => progress.results[day.day]?.missed);
@@ -194,6 +196,7 @@ export default function Engineering() {
     url.searchParams.set('day', day);
     if (url.href !== location.href) history.pushState(null, '', url);
     setSelected(day);
+    setShowCurriculum(false);
     setOpenedPhase(Math.floor((day - 1) / 30));
     setView('Study');
   }
@@ -213,9 +216,10 @@ export default function Engineering() {
       <div className="engHeroProgress"><strong>{completed} / {days.length}</strong><span>lessons completed</span><progress value={completed} max={days.length}/></div>
     </div>
     {storageError && <p role="status">This browser reported a storage error. Progress may be unavailable after reload.</p>}
-    <nav className="engTabs" aria-label="Engineering academy tools">{['Study','Assessments','Portfolio','Career','Resources'].map(tab => <button key={tab} aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>)}</nav>
+    <nav className="engTabs engNav" aria-label="Engineering academy tools">{['Study','Assessments','Portfolio','Career','Resources'].map(tab => <button key={tab} aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>)}</nav>
     {view === 'Study' && <div className="engClassroom">
-      <aside className="engCard engSyllabus" aria-label="Curriculum">
+      <button className="engCurriculumToggle" aria-expanded={showCurriculum} aria-controls="eng-syllabus" onClick={() => setShowCurriculum(!showCurriculum)}><BookOpen size={17}/> {showCurriculum ? 'Hide curriculum' : 'Browse curriculum'} · Day {selected}</button>
+      <aside id="eng-syllabus" className={'engCard engSyllabus' + (showCurriculum ? ' engSyllabusOpen' : '')} aria-label="Curriculum">
         <h2><BookOpen size={19}/> Curriculum</h2>
         <label>Find a lesson<input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search topics" /></label>
         {phases.map(([name,start,end], i) => {
@@ -249,6 +253,7 @@ export default function Engineering() {
       <small>DAY {day} · {day === 20 ? "OPTIONAL DECEMBER BUILD" : day <= 30 ? "DECEMBER CAPSTONE" : "MILESTONE"}</small><h2>{title}</h2><p>{brief}</p>
       <p>Submit a runnable or recorded demo, setup notes, a failure test and an explanation of one design decision.</p>
       <label>Evidence link or notes<textarea value={progress.evidence[day] || ''} onChange={e => { const value = e.target.value; setProgress(previous => ({...previous,evidence:{...previous.evidence,[day]:value}})); }}/></label>
+      {capstones[day] && <CapstoneReference reference={capstones[day]}/>}
       <button onClick={() => choose(day)}>Open milestone <ArrowRight size={15}/></button>
     </article>)}</div>}
     {view === 'Career' && <Career progress={progress} update={setProgress}/>}
@@ -262,6 +267,15 @@ export default function Engineering() {
   </main>;
 }
 
+function CapstoneReference({ reference }) {
+  return <details className="engCapstone">
+    <summary>Reference implementation and tests</summary>
+    <p>{reference.description}</p>
+    <a download={reference.file} href={'data:text/plain;charset=utf-8,' + encodeURIComponent(reference.code)}>Download {reference.file}</a>
+    <pre><code>{reference.code}</code></pre>
+  </details>;
+}
+
 function options(day) {
   return day.day % 2 ? [day.distractor, day.correct] : [day.correct, day.distractor];
 }
@@ -270,14 +284,14 @@ function Lesson({ lesson, progress, record, choose, setProgress }) {
   const [panel, setPanel] = useState('Lesson');
   const [video, setVideo] = useState(false);
   const [answer, setAnswer] = useState('');
-  const { day, title, date, scenario, concept, lab, bug, question, correct } = lesson;
+  const { day, title, date, scenario, concept, lab, bug, question, correct, walkthrough, steps } = lesson;
   const result = progress.results[day] || {};
   const source = media[day];
   return <article className="engCard engLesson">
-    <p className="engKicker">DAY {day}{date && ' · ' + date}</p><h2>{title}</h2><p>{scenario}</p>
+    <header className="engLessonHeader"><p className="engKicker">Day {day} · {date}</p><h2>{title}</h2><p>{scenario}</p></header>
     <nav className="engTabs" aria-label="Lesson steps">{['Lesson','Tutorial','Lab','Quiz','Notes','Tutor'].map(tab => <button key={tab} aria-pressed={panel === tab} onClick={() => setPanel(tab)}>{tab}</button>)}</nav>
     {panel === 'Lesson' && <>
-      <h3>Core concept</h3><p>{concept}</p>
+      <h3>Core concept</h3><p>{concept}</p><h3>Worked example</h3><p>{walkthrough}</p>
       <h3>{day <= 30 ? 'Four-hour study plan' : 'Suggested study plan'}</h3>
       <ol><li>45 min · Study the concept and explain it from memory.</li><li>45 min · Work through an example using the tutorial or reference material.</li><li>105 min · Complete the lab, including at least one failure case.</li><li>45 min · Take the quiz, log the evidence, and explain a trade-off aloud.</li></ol>
       <details><summary>Flashcard · Reveal the debugging clue</summary><p>{bug}</p></details>
@@ -288,13 +302,15 @@ function Lesson({ lesson, progress, record, choose, setProgress }) {
         {video ? <iframe className="engVideo" src={embedLink(source[0],source[1])} title={source[2]} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/> : <button onClick={() => setVideo(true)}>Play tutorial</button>}
         <p><a href={'https://www.youtube.com/watch?v='+source[0]+'&t='+source[1]} target="_blank" rel="noreferrer">Open original video</a></p>
       </section>}
-      <h3>Narrated lesson walkthrough</h3>
-      <NarratedLesson course="engineering" day={day} title={title} detail={{goal:concept, sim:scenario, tasks:[lab, bug]}} />
+      <h3>Narrated tutorial</h3>
+      <NarratedLesson course="engineering" day={day} title={title} detail={{goal:concept, sim:walkthrough, tasks:steps}} />
+      <h3>Follow along</h3><ol className="engSteps">{steps.map(step => <li key={step}>{step}</li>)}</ol>
     </>}
     {panel === 'Lab' && <>
       <h3><Code2 size={18}/> Practical assignment</h3><p>{lab}</p>
-      <h3>Debugging challenge</h3><p>{bug}</p>
+      <ol className="engSteps">{steps.map(step => <li key={step}>{step}</li>)}</ol><h3>Debugging challenge</h3><p>{bug}</p>
       <p>Save the fixture, expected result, actual result and a short explanation in Notes. Use synthetic records and sandbox credentials.</p>
+      {capstones[day] && <CapstoneReference reference={capstones[day]}/>}
       {labs[day] && <CodeLab lab={labs[day]} onPass={() => record(day,{code:true, complete:!!result.quiz || !!result.complete})}/>}
     </>}
     {panel === 'Quiz' && <>

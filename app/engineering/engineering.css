@@ -104,3 +104,67 @@
   .engClassroom { grid-template-columns: 1fr; }
   .engSyllabus { max-height: 18rem; }
 }
+
+/* A compact course header keeps the active lesson visible on arrival. */
+.engineering {
+  --eng-ink: #141c37;
+  --eng-accent: #5038ba;
+  --eng-border: #e2e6f2;
+  background: #f4f6fb;
+  font-family: "Inter", system-ui, sans-serif;
+}
+.engHeader, .engHero, .engNav, .engClassroom, .engProjects, .engineering > .engCard {
+  max-width: 1280px;
+}
+.engHeader { font-size: .875rem; font-weight: 650; }
+.engHero {
+  color: var(--eng-ink);
+  background: linear-gradient(112deg, #e9efff, #efebfd);
+  border: 1px solid #e2e5f7;
+  padding: clamp(1rem, 2.8vw, 2.2rem);
+}
+.engHero h1 { letter-spacing: -.045em; font-size: clamp(1.55rem, 3.65vw, 2.65rem); }
+.engHero > div:first-child > p:first-child { color: #5038a5; font-size: .75rem; letter-spacing: .06em; font-weight: 750; }
+.engHero > div:first-child > p:last-child { color: #475476; }
+.engHeroProgress { padding: .8rem 1rem; border-radius: .8rem; background: #fff; border: 1px solid #e3e5f5; }
+.engHeroProgress strong { color: #382980; }
+.engHeroProgress span { font-size: .8rem; color: #46516d; }
+.engHeroProgress progress { accent-color: #7358d9; }
+.engNav { border-bottom: 1px solid var(--eng-border); gap: .5rem; }
+.engNav button, .engLesson > .engTabs button { border-color: transparent; background: transparent; border-radius: .5rem .5rem 0 0; font-weight: 650; }
+.engNav button[aria-pressed=true], .engLesson > .engTabs button[aria-pressed=true] {
+  color: #4f35af;
+  border-color: transparent;
+  border-bottom-color: #673fd0;
+  background: #f0ebff;
+}
+.engClassroom { grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 1.25rem; }
+.engSyllabus { position: sticky; top: .75rem; padding: .9rem; }
+.engSyllabus h2 { font-size: 1.05rem; }
+.engSyllabus .engPhase small { color: #56617b; font-size: .68rem; }
+.engSyllabus .engPhase { font-size: .82rem; font-weight: 650; align-items: start; }
+.engSyllabus .engDay { font-size: .84rem; color: #384362; border-radius: .45rem; }
+.engSyllabus .engDay[aria-current=step] { color: #3b228b; background: #eeebfc; border-color: #e2dafc; font-weight: 700; }
+.engLesson { padding: clamp(1rem, 3.1vw, 2.45rem); box-shadow: 0 5px 22px #28356b07; }
+.engLessonHeader h2 { font-size: clamp(1.55rem, 3vw, 2.5rem); letter-spacing: -.035em; line-height: 1.12; }
+.engLessonHeader > p:last-child { color: #4a5674; }
+.engLesson > .engTabs { border-bottom: 1px solid var(--eng-border); }
+.engLesson > p, .engLesson > ol, .engLessonHeader > p, .engLesson > details { max-width: 75ch; }
+.engLesson h3 { margin: 1.4rem 0 .35rem; }
+.engSteps { padding-left: 1.25rem; }
+.engSteps li, .engLesson > ol li { padding: .34rem 0 .34rem .3rem; line-height: 1.55; }
+.engLesson pre { background: #f3f5fb; border: 1px solid var(--eng-border); border-radius: .55rem; padding: .65rem; }
+.engLesson pre:empty { display: none; }
+.engineering .engCode { color: #1f2c50; background: #f6f8fe; }
+.engineering .engCurriculumToggle { display: none; }
+@media (max-width: 700px) {
+  .engClassroom { grid-template-columns: 1fr; gap: .65rem; }
+  .engineering .engCurriculumToggle { display: inline-flex; align-items: center; gap: .5rem; justify-self: start; }
+  .engSyllabus { position: static; display: none; }
+  .engSyllabus.engSyllabusOpen { display: block; max-height: 55vh; }
+  .engHeroProgress { grid-template-columns: auto 1fr; width: fit-content; }
+  .engNav, .engLesson > .engTabs { row-gap: .15rem; }
+}
+.engCapstone { margin: .85rem 0; }
+.engCapstone summary { color: #4f35af; font-weight: 650; cursor: pointer; }
+.engCapstone pre { max-height: 24rem; overflow: auto; white-space: pre; padding: .7rem; background: #f3f5fb; }
