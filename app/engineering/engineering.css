@@ -1,0 +1,106 @@
+.engineering {
+  --eng-ink: #1c2040;
+  --eng-accent: #4739bd;
+  --eng-border: #dcdff2;
+  min-height: 100vh;
+  padding: 0 clamp(1rem, 4vw, 3.25rem) 3rem;
+  color: var(--eng-ink);
+  background: #f3f4fc;
+}
+.engHeader, .engHero, .engTabs, .engClassroom, .engProjects, .engineering > .engCard, .engineering > .engStack {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.engHeader, .engHeader a, .engHeader span, .engPager, .engSyllabus h2, .engLesson h3 {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.engHeader { justify-content: space-between; padding: 1rem 0; flex-wrap: wrap; }
+.engHeader a, .engineering article > a, .engReferences a, .engLesson section a { color: var(--eng-accent); }
+.engHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.3rem, 4vw, 3.5rem);
+  border-radius: 1.4rem;
+  background: linear-gradient(125deg, #1745a8 0%, #4535b8 55%, #65289a 100%);
+  color: white;
+}
+.engHero h1 { margin: .35rem 0 .6rem; font-size: clamp(1.9rem, 5vw, 3.1rem); line-height: 1.12; }
+.engHero p { max-width: 63ch; margin: .25rem 0; }
+.engHeroProgress { display: grid; gap: .45rem; white-space: nowrap; }
+.engHeroProgress strong { font-size: 1.75rem; }
+.engHeroProgress progress { width: 100%; accent-color: #d8cfff; }
+.engTabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: 1rem; }
+.engineering button {
+  padding: .55rem .8rem;
+  border: 1px solid var(--eng-border);
+  color: var(--eng-ink);
+  background: white;
+  border-radius: .6rem;
+  font: inherit;
+  cursor: pointer;
+}
+.engineering button[aria-pressed="true"], .engineering button[aria-current="step"] {
+  background: var(--eng-accent);
+  border-color: var(--eng-accent);
+  color: white;
+}
+.engineering button:disabled { opacity: .55; cursor: default; }
+.engineering :focus-visible { outline: 2px solid #704fe8; outline-offset: 2px; }
+.engClassroom { display: grid; grid-template-columns: minmax(220px, 290px) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.engCard {
+  background: #fff;
+  border: 1px solid var(--eng-border);
+  border-radius: 1rem;
+  padding: clamp(.9rem, 3vw, 1.7rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.engCard p { line-height: 1.6; }
+.engCard h2 { margin: 0 0 .5rem; }
+.engSyllabus { max-height: 75vh; overflow: auto; }
+.engSyllabus ol { padding: 0; list-style: none; margin: .4rem 0; }
+.engSyllabus button { text-align: left; width: 100%; margin-block: .12rem; }
+.engPhase, .engDay { display: flex; justify-content: space-between; gap: .25rem; align-items: center; }
+.engPhase small { flex-shrink: 0; }
+.engSyllabus .engDay { border-color: transparent; }
+.engKicker { color: var(--eng-accent); letter-spacing: .08em; font-size: .85rem; font-weight: 700; }
+.engPager { justify-content: space-between; border-top: 1px solid var(--eng-border); padding-top: 1rem; margin-top: 1.5rem; }
+.engPager button, .engProjects button { display: inline-flex; align-items: center; gap: .35rem; }
+.engineering label { display: grid; gap: .3rem; font-weight: 600; }
+.engineering input:not([type="radio"]), .engineering select, .engineering textarea {
+  min-width: 0;
+  width: 100%;
+  color: var(--eng-ink);
+  background: #fff;
+  border: 1px solid #aaaed0;
+  border-radius: .55rem;
+  padding: .55rem;
+  font: inherit;
+}
+.engineering textarea { min-height: 6.25rem; resize: vertical; }
+.engineering .engCode { font-family: ui-monospace, monospace; min-height: 12rem; }
+.engLesson pre { white-space: pre-wrap; }
+.engVideo { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .8rem; }
+.engProjects, .engForm, .engApplication { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 230px),1fr)); gap: 1rem; }
+.engApplication { margin-top: 1rem; padding: 1rem; border: 1px solid var(--eng-border); border-radius: .65rem; }
+.engForm button { align-self: end; }
+.engStack { display: grid; align-items: start; gap: .8rem; }
+.engStack button { justify-self: start; }
+.engStack fieldset { display: grid; gap: .45rem; border: 1px solid var(--eng-border); border-radius: .55rem; min-width: 0; }
+.engStack legend, .engCard dt { font-weight: 700; }
+.engCard dd { margin: 0 0 .75rem; }
+.engineering .engOption { display: flex; align-items: flex-start; gap: .5rem; margin-bottom: .55rem; font-weight: 400; }
+.engOption input { accent-color: var(--eng-accent); flex: 0 0 auto; }
+.engReply { padding: .75rem; margin: 0; border-radius: .55rem; background: #eeeffe; white-space: pre-wrap; }
+.engSyllabus input { margin-bottom: .7rem; }
+@media (max-width: 700px) {
+  .engHero { display: grid; gap: .8rem; }
+  .engHeroProgress { grid-template-columns: auto 1fr; align-items: center; }
+  .engHeroProgress progress { grid-column: 1 / -1; }
+  .engClassroom { grid-template-columns: 1fr; }
+  .engSyllabus { max-height: 18rem; }
+}
